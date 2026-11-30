@@ -95,16 +95,21 @@
     (async () => {
         try {
             setProgress(10, 'Loading resources...');
-            await loadScript('downloader.js', 30, 'Loading downloader...');
-            await loadScript('skiko.js', 50, 'Loading graphics engine...');
-            setProgress(70, 'Starting app...');
+            await loadScript('downloader.js', 20, 'Loading downloader...');
+            await loadScript('https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js', 25, 'Connecting to Firebase...');
+            await loadScript('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js', 40, 'Loading Authentication...');
+            await loadScript('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js', 50, 'Loading Firestore Database...');
+            await loadScript('firebaseAuth.js', 60, 'Preparing Auth & Firestore Engine...');
+            await loadScript('skiko.js', 70, 'Loading graphics engine...');
+            setProgress(85, 'Starting app...');
             waitForApp();
-            await loadScript('composeApp.js', 90, 'Loading app...');
+            await loadScript('composeApp.js', 95, 'Loading app...');
         } catch (e) {
             statusEl.textContent = 'Error loading. Please refresh.';
             statusEl.style.color = '#FF0000';
         }
     })();
+
 </script>
 
 </body>
